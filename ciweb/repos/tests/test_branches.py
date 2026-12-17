@@ -450,3 +450,20 @@ class FormActionsTest(SettingsTestBase):
         self.assertEqual(html.count('class="form-actions"'), 1)
         self.assertLess(html.index('id="step-branches"'), html.index('class="form-actions"'))
         self.assertGreater(html.index('class="form-actions"'), html.index('How many tests at the same time'))
+
+
+class PasswordEyeTest(SettingsTestBase):
+    def test_every_page_with_a_password_field_loads_the_script_that_adds_the_eye_button(self):
+        from django.contrib.staticfiles import finders
+        from django.test import Client
+        script = open(finders.find('runs/app.js'), encoding = 'utf8').read()
+        self.assertIn('input[type="password"]', script)
+        for label in ('Show password', 'Hide password'):
+            self.assertIn(label, script)
+        for path in ('/login', '/signup'):
+            html = Client().get(path).content.decode()
+            self.assertIn('type="password"', html, path)
+            self.assertIn('runs/app.js', html, path)
+            self.assertIn('id="i-eye"', html, path)
+            self.assertIn('id="i-eye-off"', html, path)
+        self.assertIn('type="password"', self.admin.get('/account/password').content.decode())

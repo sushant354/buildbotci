@@ -208,3 +208,29 @@
   });
   show();
 })();
+
+
+// ---- password fields: an eye button shows or hides what was typed ---------------------------------------------------
+// Every <input type="password"> gets a button on its right. Without script the field stays an ordinary password field.
+(function () {
+  function icon(name) { return '<svg class="ico" aria-hidden="true"><use href="#' + name + '"/></svg>'; }
+  Array.prototype.slice.call(document.querySelectorAll('input[type="password"]')).forEach(function (input) {
+    var holder = document.createElement('div');
+    holder.className = 'password-field';
+    input.parentNode.insertBefore(holder, input);
+    holder.appendChild(input);
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'password-toggle';
+    function show(visible) {
+      input.type = visible ? 'text' : 'password';
+      button.setAttribute('aria-pressed', visible ? 'true' : 'false');
+      button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+      button.title = visible ? 'Hide password' : 'Show password';
+      button.innerHTML = icon(visible ? 'i-eye-off' : 'i-eye');
+    }
+    button.addEventListener('click', function () { show(input.type === 'password'); input.focus(); });
+    show(false);
+    holder.appendChild(button);
+  });
+})();

@@ -991,3 +991,10 @@ details.advanced > summary .muted { font-weight: 400; margin-left: 0.5rem; }
 .form-errors a { font-weight: 600; }
 /* a setting that applies only to one way of working is not shown while another is chosen */
 [data-when][hidden] { display: none; }
+
+/* password fields: the eye button sits inside the field, on its right */
+.password-field { position: relative; width: 100%; }
+.password-field input { width: 100%; padding-right: 3.25rem; }
+.password-toggle { position: absolute; top: 0; right: 0; bottom: 0; min-height: 0; width: var(--touch); padding: 0; border: 0; border-radius: 0 0.5625rem 0.5625rem 0; background: transparent; box-shadow: none; color: var(--muted); }
+.password-toggle:hover { background: transparent; color: var(--accent); border: 0; }
+.password-toggle:focus-visible { outline-offset: -0.1875rem; }
